@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RINGWARDEN — turn the Market Ring 90° or Bramm's toll-tram takes the Festival Vault first</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game"></div>
+
+<!-- Compass strip: heading ticks + quest bearing, top centre -->
+<div id="compass"><canvas id="compassCanvas" width="460" height="34"></canvas></div>
+
+<!-- Quest tracker, top left -->
+<div id="quest" class="panel">
+  <div id="questKicker">FESTIVAL TASK <span id="questCount">4/9</span></div>
+  <div id="questTitle">Turn the Market Ring</div>
+  <div id="questBody">Crank the Market Ring 90° to reconnect Theatre Bend.</div>
+  <div id="questMeta"><span id="questPips"></span><span id="questDistricts">Districts lit 9/12</span></div>
+</div>
+
+<!-- Giant bell counter, top right -->
+<div id="bellCounter" class="panel">
+  <div id="bellTime">07:42</div>
+  <div id="bellLabel">TO THE FESTIVAL BELL</div>
+  <div id="darkLabel">3 DISTRICTS DARK</div>
+</div>
+
+<!-- Title strip -->
+<div id="titleStrip">RINGWARDEN<span>city of Vessal · 4 turning rings</span></div>
+
+<!-- Brass ring-map minimap, bottom left -->
+<div id="minimapWrap">
+  <canvas id="minimap" width="176" height="176"></canvas>
+  <div id="minimapLabel">BRASS RING-MAP · <span id="minimapLit">9/12 lit</span></div>
+</div>
+
+<!-- Purse / mode / controls, bottom right -->
+<div id="purse" class="panel">
+  <div id="purseRow"><span id="coal">⬤ 14 coal</span><span id="modeLabel">ON FOOT</span><span id="speedLabel"></span></div>
+  <div id="controlsLine">WASD walk · drag mouse look · E interact · F tram · M map</div>
+</div>
+
+<!-- Priced decision ribbon, bottom centre (shown at a crank / on the cover) -->
+<div id="ribbon">
+  <div id="ribbonDecision">Turn the Market Ring 90° — or Bramm takes the Vault first</div>
+  <div id="ribbonOptions">
+    <button data-choice="crank" class="opt hot">1 · CRANK 90°<b>2 coal · 40s</b></button>
+    <button data-choice="stair" class="opt">2 · LONG STAIR<b>free · 3 min</b></button>
+    <button data-choice="bribe" class="opt">3 · BRIBE TOBIN<b>5 coal · instant</b></button>
+  </div>
+</div>
+
+<!-- Context prompt + toast + dialogue -->
+<div id="prompt"></div>
+<div id="toast"></div>
+<div id="dialogue" class="panel">
+  <div id="dialogueName">Mira the Lamplighter</div>
+  <div id="dialogueText"></div>
+  <div id="dialogueHint">E continue</div>
+</div>
+
+<!-- Projected world labels (landmarks, Bramm, quest marker) -->
+<div id="labels"></div>
+
+<!-- Full map overlay (M) -->
+<div id="fullMap">
+  <canvas id="fullMapCanvas" width="600" height="600"></canvas>
+  <div id="fullMapSide">
+    <h2>VESSAL — THE RING CITY</h2>
+    <div id="fullMapSub">4 rings · 12 districts · 24 landmarks · 36 streets</div>
+    <ul id="districtList"></ul>
+    <div id="fullMapRoute"></div>
+    <div id="fullMapHint">M close · the brass map turns with the real rings, notch for notch</div>
+  </div>
+</div>
+
+<!-- End card -->
+<div id="endCard" class="panel">
+  <h1 id="endTitle"></h1>
+  <p id="endBody"></p>
+  <p id="endStats"></p>
+  <p class="hint">R — wind the city again</p>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="src/city-data.js"></script>
+<script src="src/ring-audio.js"></script>
+<script src="src/world-build.js"></script>
+<script src="src/warden.js"></script>
+<script src="src/trams.js"></script>
+<script src="src/crowd-ambient.js"></script>
+<script src="src/ring-rotation.js"></script>
+<script src="src/festival-tasks.js"></script>
+<script src="src/brass-map.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/input-controls.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
